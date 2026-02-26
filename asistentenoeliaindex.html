@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asistente Clínica Noelia Rivas</title>
+
+<style>
+body{
+  margin:0;
+  font-family:"Segoe UI", sans-serif;
+  background: linear-gradient(135deg,#eaf6f9,#ffffff);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+}
+
+/* TARJETA PRINCIPAL */
+
+.chat-box{
+  width:100%;
+  max-width:400px;
+  background:white;
+  border-radius:22px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.08);
+  padding:25px;
+  animation:fadeIn 0.6s ease;
+}
+
+/* HEADER TIPO APP */
+
+.chat-header{
+  text-align:center;
+  margin-bottom:20px;
+}
+
+.chat-header h3{
+  margin:0;
+  color:#4A90A4;
+  font-size:20px;
+}
+
+.chat-header p{
+  margin:5px 0 0 0;
+  font-size:13px;
+  color:#777;
+}
+
+/* INPUTS MODERNOS */
+
+input, select, textarea{
+  width:100%;
+  padding:13px;
+  margin-bottom:14px;
+  border-radius:14px;
+  border:1px solid #eaeaea;
+  font-size:14px;
+  transition:all 0.3s ease;
+  background:#fafafa;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+  outline:none;
+  border-color:#4A90A4;
+  background:white;
+  box-shadow:0 0 0 4px rgba(74,144,164,0.1);
+}
+
+/* BOTÓN PREMIUM */
+
+button{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:14px;
+  font-weight:600;
+  font-size:15px;
+  cursor:pointer;
+  background:linear-gradient(135deg,#4A90A4,#6FB3C8);
+  color:white;
+  box-shadow:0 8px 20px rgba(74,144,164,0.3);
+  transition:all 0.3s ease;
+}
+
+button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 12px 25px rgba(74,144,164,0.4);
+}
+
+button:active{
+  transform:scale(0.98);
+}
+
+/* MENSAJE CONFIRMACIÓN */
+
+.mensaje{
+  margin-top:15px;
+  font-size:14px;
+  text-align:center;
+  font-weight:500;
+}
+
+/* ANIMACIÓN */
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(10px);}
+  to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="chat-box">
+
+<div class="chat-header">
+<h3>🩺 Clínica Noelia Rivas</h3>
+<p>Solicita tu cita y te contactamos personalmente</p>
+</div>
+
+<input type="text" id="nombre" placeholder="Nombre completo" required>
+<input type="tel" id="telefono" placeholder="Teléfono" required>
+<input type="email" id="email" placeholder="Email (opcional)">
+
+<select id="primeraVisita">
+<option value="Sí">Primera visita</option>
+<option value="No">Ya soy paciente</option>
+</select>
+
+<select id="motivo">
+<option>Dolor de espalda</option>
+<option>Lesión deportiva</option>
+<option>Rehabilitación</option>
+<option>Molestias musculares</option>
+<option>Otro</option>
+</select>
+
+<select id="disponibilidad">
+<option>Esta semana</option>
+<option>La próxima semana</option>
+<option>En los próximos 15 días</option>
+<option>Sin prisa</option>
+</select>
+
+<select id="franja">
+<option>Mañanas</option>
+<option>Tardes</option>
+<option>Indiferente</option>
+</select>
+
+<select id="urgencia">
+<option>Dolor leve</option>
+<option>Dolor moderado</option>
+<option>Dolor fuerte / urgente</option>
+</select>
+
+<textarea id="observaciones" placeholder="Describe brevemente tu problema"></textarea>
+
+<button id="btnEnviar" onclick="enviarSolicitud()">Enviar solicitud</button>
+
+<div class="mensaje" id="mensaje"></div>
+
+</div>
+
+<script>
+function enviarSolicitud(){
+
+  const btn = document.getElementById("btnEnviar");
+  btn.innerText = "Enviando...";
+  btn.disabled = true;
+
+  const datos = {
+    nombre: document.getElementById("nombre").value,
+    telefono: document.getElementById("telefono").value,
+    email: document.getElementById("email").value,
+    primera_visita: document.getElementById("primeraVisita").value,
+    motivo: document.getElementById("motivo").value,
+    disponibilidad_aproximada: document.getElementById("disponibilidad").value,
+    franja_horaria: document.getElementById("franja").value,
+    urgencia: document.getElementById("urgencia").value,
+    observaciones: document.getElementById("observaciones").value
+  };
+
+  fetch("https://hook.eu1.make.com/edhvfbd11x9q19jpywos5y439erw8r8k",{
+    method:"POST",
+    headers:{ "Content-Type":"application/json" },
+    body: JSON.stringify(datos)
+  })
+  .then(()=>{
+    document.getElementById("mensaje").innerHTML =
+    "✅ Hemos recibido tu solicitud.<br>Te llamaremos lo antes posible.";
+    btn.style.display="none";
+  })
+  .catch(()=>{
+    document.getElementById("mensaje").innerText =
+    "❌ Hubo un error. Inténtalo de nuevo.";
+    btn.innerText="Enviar solicitud";
+    btn.disabled=false;
+  });
+}
+</script>
+
+</body>
+</html>
